@@ -37,7 +37,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
-  final List>final List> pujas = [
+  final List pujas = [
+    
     
     {
       'title': 'Bahula Ekadashi Sri Venkateswara Puja',
