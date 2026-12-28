@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() {
   runApp(const VedicVaradhiApp());
@@ -45,6 +46,27 @@ class _WebViewScreenState extends State<WebViewScreen> {
           },
           onPageFinished: (url) {
             setState(() => _isLoading = false);
+          },
+          onNavigationRequest: (NavigationRequest request) async {
+            final url = request.url;
+            if (url.startsWith('whatsapp://') ||
+                url.startsWith('https://wa.me') ||
+                url.startsWith('https://api.whatsapp.com') ||
+                url.startsWith('tel:') ||
+                url.startsWith('mailto:') ||
+                url.startsWith('upi://') ||
+                url.startsWith('intent://')) {
+              try {
+                await launchUrl(
+                  Uri.parse(url),
+                  mode: LaunchMode.externalApplication,
+                );
+              } catch (e) {
+                // App lekapothe crash avvakunda ignore chestundi
+              }
+              return NavigationDecision.prevent;
+            }
+            return NavigationDecision.navigate;
           },
         ),
       )
