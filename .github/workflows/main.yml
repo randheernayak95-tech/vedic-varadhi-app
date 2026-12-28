@@ -21,8 +21,8 @@ jobs:
       - name: Generate Android files
         run: |
           if [ ! -d "android" ]; then
-            flutter create --platforms=android --org com.vedicvaradhi .
-          fi
+                        flutter create --platforms=android --org com.vedicvaradhi --project-name vedic_varadhi .
+          
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
