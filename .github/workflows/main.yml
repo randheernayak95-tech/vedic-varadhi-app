@@ -19,7 +19,7 @@ jobs:
         
           channel: 'stable'
       - name: Generate Android files
-        : flutter create --platforms=android --org com.vedicvaradhi --project-name vedic_varadhi .
+        run: flutter create --platforms=android --org com.vedicvaradhi --project-name vedic_varadhi .
       - name: Get dependencies
         run: flutter pub get
       - name: Build Release APK
@@ -27,4 +27,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: vedic-varadhi-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
