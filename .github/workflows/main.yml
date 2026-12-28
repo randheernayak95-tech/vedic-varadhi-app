@@ -23,7 +23,7 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
       - name: Build Release APK
-        run: flutter build apk --release
+        run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: vedic-varadhi-apk
